@@ -1,6 +1,20 @@
-[web]
+[dev]
 node1 ansible_host=10.27.27.194
+
+[test]
 node2 ansible_host=10.27.27.236
 
-[db]
+[prod]
 node3 ansible_host=10.27.27.68
+
+[webservers]
+node1
+node2
+
+[dbservers]
+node3
+
+[datacenter:children]
+dev
+test
+prod
