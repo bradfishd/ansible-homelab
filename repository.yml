@@ -1,0 +1,19 @@
+---
+- name: Add the BaseOS and AppStream Repos
+  hosts: all
+  tasks:
+    - name: Add the BaseOS Repo
+      ansible.builtin.yum_repository:
+        name: RedHat-BaseOS
+        description: "Repo for the red hat baseOS example"
+        baseurl: http://redhat.com/dvd/x86_64/BaseOS
+        gpgcheck: False
+        enabled: False
+
+    - name: Add the AppStream Repo
+      ansible.builtin.yum_repository:
+        name: RedHat-AppStream
+        description: "Repo for the red hat AppStream example"
+        baseurl: http://redhat.com/dvd/x86_64/AppStream
+        gpgcheck: False
+        enabled: False 

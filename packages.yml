@@ -1,0 +1,23 @@
+---
+- name: Install Software Packages on web/db
+  hosts: web,db
+  tasks:
+    - name: Install PHP and MariaDB
+      ansible.builtin.dnf:
+        name: "{{ packages }}"
+        state: present
+      vars:
+        packages:
+          - mariadb
+          - php
+- name: Install RPM Dev tools on web group
+  hosts: web
+  tasks:
+    - name: Install RPM Dev Tools via dnf
+      ansible.builtin.dnf:
+        name: "@RPM Development Tools"
+        state: present
+    - name: upgrade all packages
+      ansible.builtin.dnf:
+        name: '*'
+        state: latest
