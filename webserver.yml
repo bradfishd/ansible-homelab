@@ -1,0 +1,20 @@
+---
+- name: Spin up httpd webserver
+  hosts: webservers
+  tasks:
+    - name: Install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+    - name: Start httpd and enable
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: True
+    - name: Open httpd in the firewall
+      ansible.posix.firewalld:
+        service: http
+        state: enabled
+        permanent: True
+        immediate: True
+
