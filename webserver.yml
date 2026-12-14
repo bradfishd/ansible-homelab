@@ -17,4 +17,7 @@
         state: enabled
         permanent: True
         immediate: True
-
+    - name: Create a custom index page with a template
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
