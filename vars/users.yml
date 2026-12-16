@@ -1,0 +1,8 @@
+---
+users:
+  - name: alice
+    group: webdev
+  - name: bob
+    group: webdev
+  - name: carol
+    group: dba

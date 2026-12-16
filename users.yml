@@ -1,0 +1,20 @@
+---
+- name: Create users from a variable file
+  hosts: all
+  vars_files: 
+    - vars/users.yml
+  tasks:
+    - name: Create the groups
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+        state: present
+      loop: "{{ users }}"
+    - name: Create the users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        append: True
+        groups: "{{ item.group }}"
+      loop: "{{ users }}"
+      when: (item.group == "webdev" and inventory_hostname in groups['webservers']) or (item.group == "dba" and inventory_hostname in groups['dbservers']) 
+
