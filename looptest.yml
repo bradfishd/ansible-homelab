@@ -1,0 +1,15 @@
+---
+- name: Loop through users and debug with a when statement
+  hosts: all
+  vars_files:
+    -  vars/users.yml
+  tasks:
+    - name: Print each user
+      ansible.builtin.debug:
+        msg: "{{ item.name }} is in {{ item.group }}"
+      loop: "{{ users }}"
+    - name: Print the user's in dbservers
+      ansible.builtin.debug:
+        msg: "{{ item.name }} is in {{ item.group }}" 
+      loop: "{{ users }}"
+      when: (inventory_hostname in groups['dbservers']) and (item.group == "dba")
