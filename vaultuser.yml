@@ -1,0 +1,12 @@
+---
+- name: Set a user's password with a vault secret
+  hosts: webservers
+  vars_files:
+    - vars/secret.yml
+  tasks:
+    - name: Create a user named dave
+      ansible.builtin.user:
+        name: dave
+        state: present
+        password: "{{ user_password | password_hash('sha512') }}"
+        update_password: on_create
