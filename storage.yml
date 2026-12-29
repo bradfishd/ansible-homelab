@@ -1,0 +1,14 @@
+---
+- name: create a logical volume via ansible
+  hosts: all
+  tasks:
+    - name: "Create the volume group: vgdata"
+      community.general.lvg:
+        vg: vgdata
+        pvs: /dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1
+    - name: Create the logical volume
+      community.general.lvol:
+        vg: vgdata
+        lv: lvdata
+        size: 500m
+
