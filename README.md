@@ -30,7 +30,7 @@ Home Lab for practicing Ansible automation while studying for the RHCE. Everythi
 - `repository.yml`: configures package repositories
 - `selinux.yml`: manages SELinux settings
 - `vaultuser.yml`: adds a user using a vault protected password
-- `storage.yml`: configures some test vgs and lvs across multiple nodes
+- `storage.yml`: creates an LVM volume on each node's spare disk, formats it as XFS, and mounts it persistently at `/data`
 
 ## Skills practiced
 Inventories and groups, privilege escalation, idempotent modules, loops and conditionals, facts, Jinja2 templates, handlers, collections, and execution environments.

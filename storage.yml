@@ -11,4 +11,13 @@
         vg: vgdata
         lv: lvdata
         size: 500m
-
+    - name: Format the lvs with xfs
+      community.general.filesystem:
+        fstype: xfs
+        dev: /dev/vgdata/lvdata
+    - name: Mount the newly formatted lv
+      ansible.posix.mount:
+        path: /data
+        state: mounted
+        fstype: xfs
+        src: /dev/vgdata/lvdata
