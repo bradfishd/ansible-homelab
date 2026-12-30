@@ -1,0 +1,23 @@
+---
+- name: Loop through a file with users and their group
+  hosts: all
+  vars_files:
+    - vars/users.yml
+  tasks:
+    - name: Print each user's name and group
+      ansible.builtin.debug:
+        msg: "{{ item.name }} belongs to {{ item.group }}"
+      loop: "{{ users }}"
+    - name: Create the groups
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+        state: present
+      loop: "{{ users }}"
+    - name: Create the users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        append: true
+        groups: "{{ item.group }}"
+      loop: "{{ users }}"
+      when: (item.group == "webdev" and inventory_hostname in groups['webservers']) or (item.group == "dba" and inventory_hostname in groups['dbservers'])
