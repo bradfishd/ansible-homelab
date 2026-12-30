@@ -1,0 +1,27 @@
+---
+- name: Install httpd
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+- name: Start httpd and enable
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: True
+- name: Open httpd in the firewall
+  ansible.posix.firewalld:
+    service: http
+    state: enabled
+    permanent: True
+    immediate: True
+- name: Create a custom index page with a template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+- name: put an httpd config file
+  ansible.builtin.copy:
+    content: "ServerTokens Prod"
+    dest: /etc/httpd/conf.d/security.conf
+    mode: 0644
+  notify: Restart httpd
+

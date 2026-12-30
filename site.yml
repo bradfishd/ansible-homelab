@@ -1,0 +1,5 @@
+---
+- name: Run the webserver role
+  hosts: webservers
+  roles:
+    - webserver

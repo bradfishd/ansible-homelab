@@ -19,11 +19,10 @@ Home Lab for practicing Ansible automation while studying for the RHCE. Everythi
 | `inventory` | Hosts grouped by environment (dev/test/prod) and role (webservers/dbservers) |
 | `collections/requirements.yml` | Required collections (ansible.posix, community.general) |
 | `vars/` | Variable files used by playbooks |
-| `templates/` | Jinja2 templates |
+| `roles/` | Reusable roles |
 
 ## Playbooks
 - `bootstrap.yml`: prepares fresh nodes by creating an `ansible` service account with SSH key authentication and passwordless sudo (validated with `visudo` before it is applied)
-- `webserver.yml`: installs and enables Apache, opens HTTP in firewalld, deploys an index page built from host facts, and hardens the server banner with a handler that restarts Apache only when the config changes
 - `users.yml`: creates groups and users from a variable file, placing each user only on the hosts that match their role
 - `hosts.yml`: manages `/etc/hosts` entries across the lab
 - `packages.yml`: installs a baseline set of packages
@@ -31,12 +30,12 @@ Home Lab for practicing Ansible automation while studying for the RHCE. Everythi
 - `selinux.yml`: manages SELinux settings
 - `vaultuser.yml`: adds a user using a vault protected password
 - `storage.yml`: creates an LVM volume on each node's spare disk, formats it as XFS, and mounts it persistently at `/data`
+- `site.yml`: applies the `webserver` role, which installs Apache, opens the firewall, deploys an index page built from host facts, and restarts Apache only when its config changes
 
 ## Skills practiced
-Inventories and groups, privilege escalation, idempotent modules, loops and conditionals, facts, Jinja2 templates, handlers, collections, and execution environments.
+Inventories and groups, privilege escalation, idempotent modules, loops and conditionals, facts, Jinja2 templates, handlers, collections, Ansible Vault, LVM storage and roles, and execution environments.
 
 ## Next up
-- LVM storage management
-- Roles and Ansible Galaxy
+- RHEL system roles
 - Timed practice exams
 
