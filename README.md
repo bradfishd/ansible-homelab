@@ -17,7 +17,7 @@ Home Lab for practicing Ansible automation while studying for the RHCE. Everythi
 | `ansible.cfg` | Project settings: inventory, remote user, privilege escalation |
 | `ansible-navigator.yml` | Navigator settings: execution environment image, stdout mode |
 | `inventory` | Hosts grouped by environment (dev/test/prod) and role (webservers/dbservers) |
-| `collections/requirements.yml` | Required collections (ansible.posix, community.general) |
+| `collections/requirements.yml` | Required collections (ansible.posix, community.general, fedora.linux_system_roles) |
 | `vars/` | Variable files used by playbooks |
 | `roles/` | Reusable roles |
 
@@ -31,11 +31,12 @@ Home Lab for practicing Ansible automation while studying for the RHCE. Everythi
 - `vaultuser.yml`: adds a user using a vault protected password
 - `storage.yml`: creates an LVM volume on each node's spare disk, formats it as XFS, and mounts it persistently at `/data`
 - `site.yml`: applies the `webserver` role, which installs Apache, opens the firewall, deploys an index page built from host facts, and restarts Apache only when its config changes
+- `selinux_role.yml`: uses the SELinux system role to persistently allow Apache to make network connections
 
 ## Skills practiced
-Inventories and groups, privilege escalation, idempotent modules, loops and conditionals, facts, Jinja2 templates, handlers, collections, Ansible Vault, LVM storage and roles, and execution environments.
+Inventories and groups, privilege escalation, idempotent modules, loops and conditionals, facts, Jinja2 templates, handlers, Ansible Vault, LVM storage, custom roles, system roles, collections, and execution environments.
 
 ## Next up
-- RHEL system roles
-- Timed practice exams
-
+- Error handling with block/rescue
+- Full rebuild of the lab from clean snapshots
+- Mock RHCE practice exams

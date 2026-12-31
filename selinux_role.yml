@@ -1,0 +1,11 @@
+---
+- name: Use a system role to set a selinux boolean
+  hosts: webservers
+  vars:
+    selinux_booleans:
+      - name: httpd_can_network_connect
+        state: on
+        persistent: True
+      
+  roles:
+    - fedora.linux_system_roles.selinux 
